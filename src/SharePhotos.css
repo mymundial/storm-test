@@ -1,0 +1,59 @@
+/* Share Photos — component-scoped stylesheet; shared branding from public/style.css. */
+.photos-header .photo-back{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;color:var(--yellow)}
+.photos-header .photo-back:hover,.photos-header .photo-back:active{background:transparent}
+.photos-main{gap:18px;padding:24px 20px;min-width:0}
+.photos-menu{justify-content:center;gap:40px}
+.photo-intro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px}
+.photo-hero-icon{width:43px;height:43px;color:#fff;stroke-width:1.55}
+.photo-intro h2{font:var(--weight-black) 26px/1.1 var(--heading);letter-spacing:.01em}
+.photo-intro p,.photo-message,.photo-error,.photo-confirmation p{font:400 14px/1.5 var(--body);text-transform:none;color:var(--secondary-text)}
+.photos-main .menu-button:disabled{opacity:.5;cursor:wait}
+.photos-preview{justify-content:center;gap:8px}
+.photos-camera{justify-content:center;gap:16px}
+.photo-camera-frame video{display:block;width:100%;max-height:min(46vh,380px);aspect-ratio:4/3;object-fit:contain;background:#080808}
+.photo-preview-frame{min-width:0;min-height:0;width:100%;display:grid;place-items:center;border:1px solid #493361;background:#15111b;border-radius:4px;overflow:hidden}
+.photo-preview-frame img{display:block;width:100%;height:auto;max-height:min(46vh,380px);object-fit:contain}
+.photo-change{min-height:44px;align-self:center;padding:0 15px;border:0;background:none;font:var(--weight-medium) 16px/1 var(--secondary);color:var(--yellow)}
+.photo-permission{display:flex;justify-content:center;align-items:center;gap:8px;align-self:stretch;min-height:44px;padding:4px 0;cursor:pointer}
+.photo-permission span{font:var(--weight-medium) 16px/1.2 var(--secondary);text-transform:uppercase;text-align:center;color:var(--white);min-width:0}
+@media(max-width:359px){.photo-permission span{font-size:15px}}
+.photo-permission input{appearance:none;-webkit-appearance:none;flex:none;width:17px;height:17px;margin:0;border:1px solid var(--yellow);border-radius:2px;background:#000;cursor:pointer}
+.photo-permission input:checked{background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat}
+.photo-permission input:disabled{opacity:.5;cursor:wait}
+.photo-permission input:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.photo-primary{min-height:52px;width:100%;border:1px solid #623985;border-radius:5px;background:linear-gradient(180deg,#4c2a70,#402260);font:var(--weight-medium) 23px/1 var(--secondary);text-transform:uppercase;box-shadow:inset 0 1px 0 #ffffff0c}
+.photo-primary:hover:not(:disabled){background:#55317c}
+.photo-primary:disabled{background:#242129;border-color:#38313f;color:#9a94a0;cursor:not-allowed;box-shadow:none}
+.photos-posts{justify-content:flex-start}
+.photo-empty{margin:auto 0;padding:30px 12px}
+.photo-empty .photo-hero-icon{color:#a098ac}
+.photo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.photo-gallery li{aspect-ratio:1;overflow:hidden;border:1px solid #493361;border-radius:4px;background:#19131f}
+.photo-tile{appearance:none;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;overflow:hidden;cursor:pointer}
+.photo-gallery img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-tile:focus-visible{outline-offset:-3px}
+.photo-message,.photo-error{text-align:center;font-size:13px}
+.photo-error{color:#ffb7b7}
+.photo-confirmation .photo-confirm-icon{width:44px;height:44px;margin:0 auto 14px;color:var(--yellow)}
+.photo-confirmation .photo-primary{margin-top:20px}
+@media(max-width:359px){.photos-main{padding-inline:13px;gap:15px}.photo-intro h2{font-size:23px}.photo-intro{padding-inline:4px}.photo-primary{font-size:21px}.photos-preview{gap:8px}.photos-menu{gap:36px}}
+
+/* Photo viewer uses the same modal shell and purple actions as the store. */
+.photo-viewer{width:min(calc(100% - 30px),420px);max-height:calc(100% - 30px);padding:48px 14px 16px;overflow:auto}
+.photo-viewer .photo-view-close{appearance:none;position:absolute;top:4px;right:5px;width:44px;height:44px;padding:0;border:0;background:transparent;font:var(--weight-medium) 30px/1 var(--secondary);color:#fff}
+.photo-viewer img{display:block;width:100%;height:auto;max-height:55vh;max-height:55dvh;object-fit:contain;background:#080808;border-radius:3px}
+.photo-view-actions{display:grid;gap:10px;margin-top:14px}
+.photo-viewer .photo-delete{min-height:46px;font-size:20px}
+.photo-viewer .photo-error{color:#ffb7b7}
+
+/* Share Photos feature panel: reuse the shared fixture background, menu only. */
+.photos-main.photos-menu{gap:20px}
+.photos-menu .photo-feature{width:100%;min-height:166px;justify-content:center;gap:12px;padding:18px 12px;flex:none}
+.photos-menu .photo-feature .photo-hero-icon{width:56px;height:56px;flex:none}
+.photos-menu .photo-feature h2{font:var(--weight-black) clamp(23px,6.5vw,30px)/1.05 var(--heading);letter-spacing:.01em;color:var(--white)}
+.photos-menu .photo-feature h2 span{display:block;margin-top:3px;color:var(--yellow);font-size:clamp(34px,9.7vw,43px);line-height:1.05}
+@media(max-height:600px){.photos-menu .photo-feature{min-height:145px;padding-block:12px;gap:8px}.photos-menu .photo-feature .photo-hero-icon{width:44px;height:44px}}
+
+/* Preserve the original media corner clipping while the border overlay sits on the border itself. */
+.photo-preview-frame.shine-host{overflow:visible}
+.photo-preview-frame.shine-host>img,.photo-preview-frame.shine-host>video{border-radius:3px}

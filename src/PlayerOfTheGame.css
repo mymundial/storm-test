@@ -1,0 +1,35 @@
+/* Scoped to POTG. The compact fixture reuses the home card's layered background. */
+.potg-main{--potg-card-height:68px;gap:12px;min-width:0;padding:16px 20px;justify-content:center}
+.potg-fixture{padding:10px 8px 17px;flex:none}
+.potg-fixture .date{margin:0;font-size:15px;color:var(--yellow);letter-spacing:.045em}
+.potg-fixture .matchup{margin-top:7px;gap:4px;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}
+.potg-fixture .team{gap:3px}
+.potg-fixture .team img{width:46px;height:46px}
+.potg-fixture .team span{font-size:clamp(11px,3.35vw,14px);white-space:nowrap}
+.potg-fixture .versus{font-size:23px;margin-bottom:12px}
+.potg-list{display:grid;gap:8px;min-width:0}
+.potg-card{position:relative;display:grid;grid-template-columns:40px 88px minmax(0,1fr) 20px;gap:8px;align-items:center;height:var(--potg-card-height);padding:0 10px;border:1px solid #623985;border-radius:5px;background:linear-gradient(180deg,#4c2a70,#402260);overflow:hidden;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff0c}
+.potg-card.is-selected{border-color:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow)}
+.potg-card:has(.potg-radio:focus-visible){outline:2px solid var(--yellow);outline-offset:3px}
+.potg-card:not(.is-locked):hover{background:#55317c}
+.potg-card.is-locked{cursor:default}
+.potg-card.is-locked:not(.is-selected){opacity:.53}
+.potg-radio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.potg-number{font:var(--weight-black) 30px/1 var(--heading);color:var(--yellow);white-space:nowrap;text-align:center}
+.potg-portrait{align-self:stretch;min-height:0;display:block;overflow:hidden;background:transparent}
+.potg-portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+.potg-name{display:flex;flex-direction:column;min-width:0;gap:0}
+.potg-first{font:var(--weight-medium) 15px/1 var(--secondary);color:#fff}
+.potg-surname{font:var(--weight-black) clamp(16px,5.1vw,24px)/1.04 var(--heading);overflow-wrap:anywhere}
+.potg-indicator{width:19px;height:19px;border:1px solid #d3bddf;border-radius:50%;display:grid;place-items:center;justify-self:end}
+.potg-card.is-selected .potg-indicator{background:var(--yellow);border-color:var(--yellow);color:#000}
+.potg-indicator svg{width:14px;height:14px;stroke-width:2.2}
+.potg-submit{width:100%;height:var(--potg-card-height);min-height:var(--potg-card-height);flex:none;border:1px solid var(--yellow);border-radius:5px;background:var(--yellow);color:#080808;font:var(--weight-medium) 23px/1 var(--secondary);text-transform:uppercase;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.potg-submit:hover:not(:disabled){background:#e4ec00}
+.potg-submit:disabled{background:#858b00;border-color:#858b00;color:#111300;cursor:not-allowed}
+.potg-submit.is-submitted{cursor:default}
+.potg-submit.is-submitted svg{width:20px;height:20px;color:currentColor}
+.potg-error{text-align:center;font:var(--weight-medium) 15px/1.2 var(--secondary);color:#ffb7b7}
+.potg-sr-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:359px){.potg-main{--potg-card-height:62px;padding:12px 13px;gap:10px}.potg-list{gap:7px}.potg-card{grid-template-columns:33px 74px minmax(0,1fr) 18px;gap:6px;padding-inline:8px}.potg-number{font-size:26px}.potg-first{font-size:14px}.potg-indicator{width:18px;height:18px}.potg-submit{font-size:21px}.potg-fixture .team img{width:42px;height:42px}}
+@media(max-height:760px) and (max-width:480px){.potg-main{--potg-card-height:62px;padding-block:10px;gap:10px}.potg-list{gap:7px}.potg-fixture{padding-block:8px 14px}.potg-fixture .team img{width:42px;height:42px}}

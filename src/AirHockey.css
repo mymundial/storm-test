@@ -1,0 +1,55 @@
+/* Pass 8 prototype styles, scoped to the game. */
+.ah-header h1{font-size:clamp(19px,5.8vw,29px)}
+.ah-main{gap:9px;padding:12px 16px;align-items:center;justify-content:center;min-width:0}
+.ah-scoreboard{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:4px;padding:8px;width:100%;flex:none}
+.ah-scoreboard>div,.ah-result-grid>div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ah-scoreboard span,.ah-result-grid span{font:var(--weight-medium) 13px/1 var(--secondary);color:var(--secondary-text);letter-spacing:.055em}
+.ah-scoreboard strong,.ah-result-grid strong{font:var(--weight-black) 30px/1 var(--heading);font-variant-numeric:tabular-nums}
+.ah-scoreboard .ah-time{color:var(--yellow)}
+.ah-table{position:relative;flex:none;width:min(100%, calc(max(210px, 100svh - 270px)*2/3 + 12px));border:6px solid #452467;border-radius:10px;overflow:hidden;background:#452467;box-shadow:0 0 0 1px #674889}
+.ah-rink{display:block;width:100%;height:auto;touch-action:none;user-select:none;cursor:grab;outline-offset:-3px}
+.ah-rink:active{cursor:grabbing}.ah-ice{fill:#e8edf2;stroke:none}.ah-markings{opacity:.65}.ah-cpu{fill:#543178;stroke:#2d153d;stroke-width:2}.ah-player{fill:#e4ed00;stroke:#969d00;stroke-width:2}.ah-puck{fill:#151515;stroke:#4b4b4b;stroke-width:1.5}
+
+.ah-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}.ah-result-grid>div{padding:15px 8px;background:#21152f;border:1px solid #594175;border-radius:4px}.ah-result-grid strong{font-size:39px}.ah-result-grid>div:last-child strong{color:var(--yellow)}.ah-replay{background:var(--yellow);border:0;border-radius:4px;width:100%;min-height:52px;color:#080808;font:var(--weight-medium) 23px/1 var(--secondary)}.ah-close{line-height:1}
+@media(max-width:359px){.ah-main{padding-inline:12px}.ah-header h1{font-size:19px}}
+/* Pass 8F: illuminated perimeter; no decoration inside the playing boundary. */
+.ah-table{border-color:#593681;border-radius:12px;background:#21122e;box-shadow:0 0 0 1px #a382c9,0 0 7px #9953efaa,0 0 20px #7a38d14d,inset 0 0 3px #bd9dff}
+.ah-rink{box-shadow:inset 0 0 0 1px #d1c2ed}
+.ah-ice{fill:url(#ah-ice-fill)}
+.ah-markings{opacity:.9}
+.ah-rink .ah-striker{--striker-led:#ecfa00;--striker-glow:#dbe800;stroke:none;fill:none}
+.ah-rink .ah-cpu{--striker-led:#ba80f6;--striker-glow:#914bd5}
+.ah-rink .ah-piece-shadow{fill:#10131b;stroke:none;opacity:.18}
+.ah-rink .ah-striker-rim{fill:#141218;stroke:var(--striker-led);stroke-width:2;filter:drop-shadow(0 0 1.5px var(--striker-glow))}
+.ah-rink .ah-striker-body{fill:url(#ah-striker-body);stroke:#63606d;stroke-width:.8}
+.ah-rink .ah-striker-inner{fill:none;stroke:#141218;stroke-width:1.2}
+.ah-rink .ah-handle-shadow{fill:#0a090d;opacity:.85}
+.ah-rink .ah-grip{fill:url(#ah-striker-handle);stroke:var(--striker-led);stroke-width:1.25}
+.ah-rink .ah-puck{fill:url(#ah-puck-fill)}
+.ah-rink .ah-puck-edge{fill:#101014;stroke:#56565b;stroke-width:.9}
+.ah-rink .ah-puck-face{fill:url(#ah-puck-fill);stroke:#323237;stroke-width:.55}
+.ah-rink .ah-puck-stamp-ring{fill:none;stroke:#666872;stroke-width:.85;opacity:.9}
+.ah-rink .ah-puck-stamp-core{fill:#2f3036;stroke:#74767e;stroke-width:.55;opacity:.95}
+.ah-rink .ah-puck-stamp-arc{fill:none;stroke:#8a8c93;stroke-width:.85;stroke-linecap:round;opacity:.85}
+.ah-goal-mouth{stroke:#15111c}
+.ah-goal-led{stroke:#7851a5;opacity:.95}
+.ah-goal-lit .ah-goal-led{stroke:#f5ff00;filter:drop-shadow(0 0 4px #f5ff00);stroke-width:3}
+.ah-goal-lit .ah-goal-mouth{stroke:#534a12}
+.ah-scoreboard>div{border-radius:3px}
+.ah-score-flash{animation:ah-score-pulse .55s ease-out both}
+.ah-score-home{--ah-flash:#d8ee0060}
+.ah-score-away{--ah-flash:#c87dff70}
+@keyframes ah-score-pulse{0%{background:var(--ah-flash)}100%{background:transparent}}
+.ah-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;pointer-events:none;background:#16121d;border:1px solid #77569b;border-radius:5px;padding:9px 16px 10px;color:var(--yellow);box-shadow:0 2px 9px #0003}
+.ah-countdown-number{font:var(--weight-black) clamp(30px,10vw,46px)/1 var(--heading);font-variant-numeric:tabular-nums}
+.ah-countdown-lights{display:flex;gap:4px}
+.ah-countdown-lights i{display:block;width:11px;height:3px;border-radius:1px;background:#52495d}
+.ah-countdown-lights i.is-on{background:var(--yellow)}
+@media(prefers-reduced-motion:reduce){.ah-score-flash{animation:none;background:var(--ah-flash)}}
+.ah-start h2{margin:8px 0 22px;font-size:clamp(23px,7vw,30px)}
+
+/* Start modal wordmark only. */
+.ah-start-wordmark{display:block;width:min(190px,70%);height:auto;margin:0 auto 12px;transform:translateX(5%)}
+
+/* Keep the rink corner clipping and permanent glow without travelling light. */
+.ah-table>.ah-rink{border-radius:6px;overflow:hidden}
